@@ -17,7 +17,6 @@
 
 std::unordered_map<std::string, std::function<int(lua_State*)>> func_map;
 
-
 int trampoline(lua_State* L)
 {
     const char* name = lua_tostring(L, lua_upvalueindex(1));
@@ -31,7 +30,7 @@ int trampoline(lua_State* L)
 void register_function(lua_State* L, const std::string& name, std::function<int(lua_State*)> f)
 {
     func_map[name] = f;
-
+    
     lua_pushstring(L, name.c_str());      // push function name as upvalue
     lua_pushcclosure(L, trampoline, 1);   // 1 upvalue
     lua_setglobal(L, name.c_str());       // global.name = trampoline
@@ -45,7 +44,10 @@ extern "C" {
 
 namespace engine {
     lua_State *L = NULL;
-
+    
+    enum color {red, white, green, blue};
+    std::unordered_map<enum color, Color> __colorMap;
+    
     class Drawable {
     public:
         virtual ~Drawable() = default;
@@ -105,11 +107,17 @@ namespace engine {
         luaSetGlobal("windowHeight", GetScreenHeight());
         luaSetGlobal("mouseX", GetMouseX());
         luaSetGlobal("mouseY", GetMouseY());
-        luaSetGlobal("mouseX_world", GetMouseX() + cam::cam.pos.x);
-        luaSetGlobal("mouseY_world", GetMouseY() + cam::cam.pos.y);
+        auto mpos = GetMousePosition();
+        mpos = cam::screenToWorld(mpos);
+        luaSetGlobal("mouseX_world", mpos.x);
+        luaSetGlobal("mouseY_world", mpos.y);
     }
 
     void luaCallInit() {;
+        luaSetGlobal("red", red);
+        luaSetGlobal("white", white);
+        luaSetGlobal("green", green);
+        luaSetGlobal("blue", blue);
         lua_getglobal(L, "init");
         assert(lua_pcall(L, 0, 0, 0) == LUA_OK);
         luaUpdateGlobals();
@@ -122,6 +130,10 @@ namespace engine {
 
 
     void init() {
+        __colorMap[red] = RED;
+        __colorMap[white] = WHITE;
+        __colorMap[green] = GREEN;
+        __colorMap[blue] = BLUE;
         InitWindow(1200,800,"window");
         SetWindowState(FLAG_WINDOW_RESIZABLE);
         SetTargetFPS(165);

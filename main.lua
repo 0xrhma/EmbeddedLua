@@ -36,9 +36,10 @@ function update(dt)
         vy = -vy
     end
 
-    drawSquare(x, y, size)
+    drawSquare(x, y, size, white)
+    drawSquare(0, 0, 100, green);
     drawRectangleLines(
-        padding, padding, colliderWidth - padding, colliderHeight - padding
+        padding, padding, colliderWidth - padding, colliderHeight - padding, blue
     )
-    drawSquare(mouseX_world, mouseY_world, 10);
+    drawSquare(mouseX_world, mouseY_world, 10, red);
 end

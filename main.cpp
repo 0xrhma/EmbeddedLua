@@ -13,29 +13,43 @@ extern "C" {
     engine::luaInit(argv[1]);
 
     engine::luaExportFunction("drawSquare", [&](lua_State* L) -> int {
-        int x = luaL_checknumber(L, 1);
-        int y = luaL_checknumber(L, 2);
-        int size = luaL_checknumber(L, 3);
-        engine::drawCenteredSquare(cam::worldToScreen(Vector2{(float)x, (float)y}), size);
+        float x = luaL_checknumber(L, 1);
+        float y = luaL_checknumber(L, 2);
+        float size = luaL_checknumber(L, 3);
+        enum engine::color col = (engine::color) luaL_checkinteger(L, 4);
+        auto fvec2 = cam::worldToScreen(Vector2{(float)x, (float)y});
+        size *= cam::cam.zoom.x;
+        DrawRectangle(fvec2.x-(size/2), fvec2.y-(size/2), size, size, engine::__colorMap[col]);
         return 1;
     });
 
     engine::luaExportFunction("drawRectangle", [](lua_State* L) -> int {
-        int x = luaL_checknumber(L, 1);
-        int y = luaL_checknumber(L, 2);
-        int width = luaL_checknumber(L, 3);
-        int height = luaL_checknumber(L, 4);
+        float x = luaL_checknumber(L, 1);
+        float y = luaL_checknumber(L, 2);
+        float width = luaL_checknumber(L, 3);
+        float height = luaL_checknumber(L, 4);
+        enum engine::color col = (engine::color) luaL_checkinteger(L, 5);
 
-        DrawRectangle((float)x-cam::cam.pos.x, (float)y-cam::cam.pos.y, (float)width, (float)height, WHITE);
+        width *= cam::cam.zoom.x;
+        height *= cam::cam.zoom.y;
+
+        auto pos = cam::worldToScreen(Vector2{x, y});
+        DrawRectangle(pos.x, pos.y,width, height, engine::__colorMap[col]);
         return 1;
     });
 
     engine::luaExportFunction("drawRectangleLines", [](lua_State* L) -> int {
-        int x = luaL_checknumber(L, 1);
-        int y = luaL_checknumber(L, 2);
-        int width = luaL_checknumber(L, 3);
-        int height = luaL_checknumber(L, 4);
-        DrawRectangleLines((float)x-cam::cam.pos.x, (float)y-cam::cam.pos.y, (float)width, (float)height, WHITE);
+        float x = luaL_checknumber(L, 1);
+        float y = luaL_checknumber(L, 2);
+        float width = luaL_checknumber(L, 3);
+        float height = luaL_checknumber(L, 4);
+        enum engine::color col = (engine::color) luaL_checkinteger(L, 5);
+
+        width *= cam::cam.zoom.x;
+        height *= cam::cam.zoom.y;
+
+        auto pos = cam::worldToScreen(Vector2{x, y});
+        DrawRectangleLines(pos.x, pos.y,width, height, engine::__colorMap[col]);
         return 1;
     });
 
