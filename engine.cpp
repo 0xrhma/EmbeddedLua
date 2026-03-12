@@ -20,11 +20,10 @@ std::unordered_map<std::string, std::function<int(lua_State*)>> func_map;
 
 int trampoline(lua_State* L)
 {
-    // the function name is stored as upvalue
     const char* name = lua_tostring(L, lua_upvalueindex(1));
     auto it = func_map.find(name);
     if (it != func_map.end()) {
-        return it->second(L); // call your std::function
+        return it->second(L);
     }
     return 0;
 }
@@ -58,12 +57,12 @@ namespace engine {
     void drawCenteredSquare(Vector2 pos, int size) {
         DrawRectangle(pos.x-(size>>1), pos.y-(size>>1), size, size, WHITE);
     }
-    
+
     class Rectangle : public Drawable {
     public:
-        Rectangle(int pos_x, int pos_y, int width, int height) 
+        Rectangle(int pos_x, int pos_y, int width, int height)
             : pos(Vector2{(float)pos_x, (float)pos_y}), width(width), height(height) {}
-        Rectangle(Vector2 pos, int width, int height) 
+        Rectangle(Vector2 pos, int width, int height)
             : pos(pos), width(width), height(height) {}
         virtual void Draw() override {
             auto fpos = cam::worldToScreen(pos);
@@ -74,7 +73,7 @@ namespace engine {
         int width;
         int height;
     };
-    
+
     void renderQueue(queue& myqueue) {
         for (auto& d : myqueue) {
             d->Draw();
@@ -87,11 +86,11 @@ namespace engine {
         assert(luaL_dofile(L, src.c_str()) == LUA_OK);
 
     }
-    
+
     void luaCallUpdate (float dt) {
         lua_getglobal(L, "update");
         assert(lua_isfunction(L, -1));
-    
+
         lua_pushnumber(L, dt);
         assert(lua_pcall(L, 1, 0, 0) == LUA_OK);
     }
@@ -106,6 +105,8 @@ namespace engine {
         luaSetGlobal("windowHeight", GetScreenHeight());
         luaSetGlobal("mouseX", GetMouseX());
         luaSetGlobal("mouseY", GetMouseY());
+        luaSetGlobal("mouseX_world", GetMouseX() + cam::cam.pos.x);
+        luaSetGlobal("mouseY_world", GetMouseY() + cam::cam.pos.y);
     }
 
     void luaCallInit() {;
@@ -114,7 +115,7 @@ namespace engine {
         luaUpdateGlobals();
 
     }
-    
+
     void luaInit(std::string str) {
         luaLoadFile(str.c_str());
     }
@@ -124,19 +125,19 @@ namespace engine {
         InitWindow(1200,800,"window");
         SetWindowState(FLAG_WINDOW_RESIZABLE);
         SetTargetFPS(165);
-        
+
     }
-    
+
     void close() {
         CloseWindow();
     }
-    
+
     void run(std::function<void()> update) {
         while (!WindowShouldClose()) {
             BeginDrawing();
             // lua update call
             update();
-            
+
             luaUpdateGlobals();
             luaCallUpdate(GetFrameTime());
 

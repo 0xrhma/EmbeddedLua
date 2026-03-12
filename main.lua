@@ -6,11 +6,15 @@ vy = 120
 
 size = 30
 
+
+colliderWidth = 600
+colliderHeight = 400
+
 function init()
     print("Lua init called")
 end
 
-padding = 10
+padding = 0
 
 function update(dt)
     x = x + vx * dt
@@ -19,20 +23,22 @@ function update(dt)
     if x < 0 then
         x = 0
         vx = -vx
-    elseif x + size > windowWidth then
-        x = windowWidth - size
+    elseif x + size > colliderWidth then
+        x = colliderWidth - size
         vx = -vx
     end
 
     if y < 0 then
         y = 0
         vy = -vy
-    elseif y + size > windowHeight then
-        y = windowHeight - size
+    elseif y + size > colliderHeight then
+        y = colliderHeight - size
         vy = -vy
     end
 
     drawSquare(x, y, size)
-    drawRectangleLines(padding, padding, windowWidth-padding, windowHeight-padding)
-    drawSquare(mouseX, mouseY, 10);
+    drawRectangleLines(
+        padding, padding, colliderWidth - padding, colliderHeight - padding
+    )
+    drawSquare(mouseX_world, mouseY_world, 10);
 end
