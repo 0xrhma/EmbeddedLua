@@ -4,7 +4,7 @@ y = 100
 vx = 120
 vy = 120
 
-size = 30
+size = 5
 
 
 colliderWidth = 600
