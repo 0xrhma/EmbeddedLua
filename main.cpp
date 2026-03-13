@@ -12,7 +12,7 @@ extern "C" {
 
     engine::luaInit(argv[1]);
 
-    engine::luaExportFunction("drawSquare", [&](lua_State* L) -> int {
+    engine::luaExportFunction("DrawSquare", [&](lua_State* L) -> int {
         float x = luaL_checknumber(L, 1);
         float y = luaL_checknumber(L, 2);
         float size = luaL_checknumber(L, 3);
@@ -23,7 +23,7 @@ extern "C" {
         return 1;
     });
 
-    engine::luaExportFunction("drawRectangle", [](lua_State* L) -> int {
+    engine::luaExportFunction("DrawRectangle", [](lua_State* L) -> int {
         float x = luaL_checknumber(L, 1);
         float y = luaL_checknumber(L, 2);
         float width = luaL_checknumber(L, 3);
@@ -38,7 +38,7 @@ extern "C" {
         return 1;
     });
 
-    engine::luaExportFunction("drawRectangleLines", [](lua_State* L) -> int {
+    engine::luaExportFunction("DrawRectangleLines", [](lua_State* L) -> int {
         float x = luaL_checknumber(L, 1);
         float y = luaL_checknumber(L, 2);
         float width = luaL_checknumber(L, 3);

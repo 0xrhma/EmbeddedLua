@@ -30,7 +30,7 @@ int trampoline(lua_State* L)
 void register_function(lua_State* L, const std::string& name, std::function<int(lua_State*)> f)
 {
     func_map[name] = f;
-    
+
     lua_pushstring(L, name.c_str());      // push function name as upvalue
     lua_pushcclosure(L, trampoline, 1);   // 1 upvalue
     lua_setglobal(L, name.c_str());       // global.name = trampoline
@@ -44,10 +44,10 @@ extern "C" {
 
 namespace engine {
     lua_State *L = NULL;
-    
+
     enum color {red, white, green, blue};
     std::unordered_map<enum color, Color> __colorMap;
-    
+
     class Drawable {
     public:
         virtual ~Drawable() = default;
@@ -86,11 +86,10 @@ namespace engine {
         L = luaL_newstate();
         luaL_openlibs(L);
         assert(luaL_dofile(L, src.c_str()) == LUA_OK);
-
     }
 
     void luaCallUpdate (float dt) {
-        lua_getglobal(L, "update");
+        lua_getglobal(L, "Update");
         assert(lua_isfunction(L, -1));
 
         lua_pushnumber(L, dt);
@@ -118,7 +117,7 @@ namespace engine {
         luaSetGlobal("white", white);
         luaSetGlobal("green", green);
         luaSetGlobal("blue", blue);
-        lua_getglobal(L, "init");
+        lua_getglobal(L, "Init");
         assert(lua_pcall(L, 0, 0, 0) == LUA_OK);
         luaUpdateGlobals();
 
