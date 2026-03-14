@@ -91,9 +91,15 @@ namespace engine {
     void luaCallUpdate (float dt) {
         lua_getglobal(L, "Update");
         assert(lua_isfunction(L, -1));
-
         lua_pushnumber(L, dt);
-        assert(lua_pcall(L, 1, 0, 0) == LUA_OK);
+        int status = lua_pcall(L, 1, 0, 0);
+        if (status != LUA_OK) {
+            const char *err = lua_tostring(L, -1);
+            printf("lua update error:\n %s\n", err);
+
+            lua_pop(L, 1);
+        }
+        assert(status == LUA_OK);
     }
     template <typename T>
     void luaSetGlobal(std::string var, T value) {

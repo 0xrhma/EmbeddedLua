@@ -45,7 +45,7 @@ namespace cam {
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) _pmpos = GetMousePosition();
         else if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
             auto diff = (_pmpos - GetMousePosition());
-            diff *= dragSensitivity;
+            diff = diff / cam.zoom;
             cam.pos += diff;
             _pmpos = GetMousePosition();
         }
@@ -58,7 +58,7 @@ namespace cam {
                 auto mposWorldOld = screenToWorld(mposScreen);
 
                 cam.zoom += Vector2{scrollSensitivity*scrollAmount, scrollSensitivity*scrollAmount};
-                
+
                 auto mposWorldNew = screenToWorld(mposScreen);
                 cam.pos += (mposWorldOld - mposWorldNew);
             }

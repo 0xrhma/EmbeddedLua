@@ -1,7 +1,7 @@
 local ball = {}
 ball.__index = ball
 
-function ball.new(x, y, vx, vy, bwidth, bheight)
+function ball:new(x, y, vx, vy, bwidth, bheight, color)
     local self = setmetatable({}, ball)
     self.posx = x or 0
     self.posy = y or 0
@@ -10,13 +10,13 @@ function ball.new(x, y, vx, vy, bwidth, bheight)
     self.bwid = bwidth
     self.bhei = bheight
     self.size = 5
+    self.color = color
     return self
 end
 
 function ball:update(dt)
     self.posx = self.posx + self.velx * dt
     self.posy = self.posy + self.vely * dt
-
     if self.posx < 0 then
         self.posx = 0
         self.velx = -self.velx
@@ -38,7 +38,7 @@ function ball:getPosition()
 end
 
 function ball:draw()
-    return DrawSquare(self.posx, self.posy, self.size, 1)
+    return DrawSquare(self.posx, self.posy, self.size, self.color)
 end
 
 return ball

@@ -31,6 +31,10 @@ Vector2 operator * (Vector2 lhs, float fac) {
     return Vector2{lhs.x*fac, lhs.y*fac};
 }
 
+Vector2 operator / (Vector2 lhs, Vector2 rhs) {
+    return Vector2{lhs.x/rhs.x, lhs.y/rhs.y};
+}
+
 Vector2 operator / (Vector2 lhs, float fac) {
     return Vector2{lhs.x/fac, lhs.y/fac};
 }
