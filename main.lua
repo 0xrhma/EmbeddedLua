@@ -25,5 +25,5 @@ function Update(dt)
         myball:draw()
         myball:update(dt)
     end
-    DrawRectangleLines(0, 0, boxWidth, boxHeight, 10)
+    DrawRectangleLines(0, 0, boxWidth, boxHeight, 1)
 end
