@@ -1,19 +1,14 @@
 #pragma once
 #include <functional>
-#include <lauxlib.h>
-#include <lua.h>
-#include <luajit-2.1/lua.h>
-#include <lualib.h>
 #include <memory>
-#include <raylib.h>
+#include <string>
+#include <unordered_map>
 #include <lua.hpp>
 #include "camera.cpp"
-#include <functional>
-#include <string>
-#include <unordered_map>
-#include <unordered_map>
-#include <memory>
-#include <string>
+extern "C" {
+    #include <raylib.h>
+}
+
 
 std::unordered_map<std::string, std::function<int(lua_State*)>> func_map;
 

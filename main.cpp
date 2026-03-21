@@ -1,10 +1,4 @@
 #include "engine.cpp"
-#include <lauxlib.h>
-#include <lua.h>
-
-extern "C" {
-    #include <raylib.h>
-}
 
  extern int main(int argc, char* const argv[]) {
     if (argc == 1) return -1;

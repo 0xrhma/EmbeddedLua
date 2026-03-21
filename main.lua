@@ -4,8 +4,6 @@ local math = require('math')
 local boxWidth = 600
 local boxHeight = 400
 
-
-
 local objects = {}
 
 function Gval()
