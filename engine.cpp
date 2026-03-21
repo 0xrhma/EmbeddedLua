@@ -141,6 +141,7 @@ namespace engine {
     }
 
     void close() {
+        lua_close(L);
         CloseWindow();
     }
 
