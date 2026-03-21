@@ -1,5 +1,5 @@
 build: main.cpp
-	g++ -Wall main.cpp -o main -lraylib -O0 -g --debug -fsanitize=address -llua++5.4
+	g++ -Wall main.cpp -o main -lraylib -llua -O0 -g --debug -fsanitize=address
 
 clean:
 	rm -rf main

@@ -3,7 +3,6 @@
 #include <iostream>
 #include <ostream>
 #define println(...) {std::vector tmp {__VA_ARGS__};for (auto x : tmp) {std::cout << x << ' ';};std::cout<<'\n';}
-
 extern "C" {
     #include <raylib.h>
 }
